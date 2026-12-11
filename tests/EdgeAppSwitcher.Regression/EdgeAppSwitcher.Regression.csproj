@@ -1,0 +1,27 @@
+<!-- AI Agent Generated(for Enrico): dependency-free regression checks for production overview and refresh logic. -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- AI Agent Generated(for Enrico): verify menu persistence and protection using production code. -->
+    <Compile Include="../../EdgeAppSwitcher/Models/MenuEntry.cs" Link="MenuEntry.cs" />
+    <!-- AI Agent Generated(for Enrico): validate one-way parent selection independently of native controls. -->
+    <Compile Include="../../EdgeAppSwitcher/Models/WindowMappingDraft.cs" Link="WindowMappingDraft.cs" />
+    <Compile Include="../../EdgeAppSwitcher/Services/MenuSettings.cs" Link="MenuSettings.cs" />
+    <!-- AI Agent Generated(for Enrico): verify profile persistence without native window dependencies. -->
+    <Compile Include="../../EdgeAppSwitcher/Services/ProfileSettings.cs" Link="ProfileSettings.cs" />
+    <!-- AI Agent Generated(for Enrico): exercise file import, location diagnostics and profile catalog ordering. -->
+    <Compile Include="../../EdgeAppSwitcher/Services/ProfileCatalog.cs" Link="ProfileCatalog.cs" />
+    <Compile Include="../../EdgeAppSwitcher/Models/WindowTile.cs" Link="WindowTile.cs" />
+    <Compile Include="../../EdgeAppSwitcher/Models/OverviewLayout.cs" Link="OverviewLayout.cs" />
+    <Compile Include="../../EdgeAppSwitcher/Models/TaskbarWindowPolicy.cs" Link="TaskbarWindowPolicy.cs" />
+    <Compile Include="../../EdgeAppSwitcher/Models/WindowRecency.cs" Link="WindowRecency.cs" />
+    <Compile Include="../../EdgeAppSwitcher/Models/WindowInfo.cs" Link="WindowInfo.cs" />
+    <Compile Include="../../EdgeAppSwitcher/Services/IWindowService.cs" Link="IWindowService.cs" />
+    <Compile Include="../../EdgeAppSwitcher/ViewModels/AppSwitcherViewModel.cs" Link="AppSwitcherViewModel.cs" />
+  </ItemGroup>
+</Project>

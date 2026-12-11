@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:EdgeAppSwitcher.Models"
+             xmlns:views="clr-namespace:EdgeAppSwitcher.Views"
+             xmlns:vm="clr-namespace:EdgeAppSwitcher.ViewModels"
+             x:Class="EdgeAppSwitcher.Views.MainPage"
+             x:DataType="vm:AppSwitcherViewModel"
+             BackgroundColor="#101114">
+    <!-- AI Agent Generated(for Enrico): a responsive, touch-first overview of individual desktop windows. -->
+    <!-- AI Agent Generated(for Enrico): reserve space for the collapsible menu beside native previews. -->
+    <Grid ColumnDefinitions="Auto,*" Padding="14" ColumnSpacing="12">
+        <!-- AI Agent Generated(for Enrico): bound the scrolling menu so editor access stays visible. -->
+        <Grid x:Name="NavigationMenu" IsVisible="False" WidthRequest="220" RowDefinitions="Auto,*"
+              BackgroundColor="#202329" Padding="12" RowSpacing="12">
+            <!-- AI Agent Generated(for Enrico): keep profile settings accessible beside the menu heading. -->
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="MENU" TextColor="#FFFFFF" FontSize="18" FontAttributes="Bold" Margin="4,8" VerticalOptions="Center" />
+                <Button Grid.Column="1" Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="22"
+                        WidthRequest="48" HeightRequest="48" Padding="0" BackgroundColor="Transparent" TextColor="#FFFFFF"
+                        Clicked="OpenSettingsActions" SemanticProperties.Description="Settings" ToolTipProperties.Text="Settings options" />
+            </Grid>
+            <!-- AI Agent Generated(for Enrico): profile-specific editing is available through the Settings grid. -->
+            <ScrollView Grid.Row="1" Orientation="Vertical" VerticalScrollBarVisibility="Always">
+                <VerticalStackLayout x:Name="MenuItems" Spacing="12" />
+            </ScrollView>
+        </Grid>
+        <Grid x:Name="OverviewContent" Grid.Column="1" RowDefinitions="Auto,*" RowSpacing="12" SizeChanged="UpdateOverviewLayout">
+        <!-- AI Agent Generated(for Enrico): expose a touch-sized, keyboard-accessible hamburger in the upper-left header. -->
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+            <Button x:Name="MenuButton" Text="&#x2630;" Clicked="ToggleMenu" WidthRequest="48" HeightRequest="48"
+                    Padding="0" FontSize="26" BackgroundColor="#202329" TextColor="#FFFFFF"
+                    SemanticProperties.Description="Open menu" ToolTipProperties.Text="Open menu" />
+            <VerticalStackLayout Grid.Column="1" Spacing="0">
+                <HorizontalStackLayout Spacing="16">
+                    <!-- AI Agent Generated(for Enrico): display the active profile in the main overview heading. -->
+                    <Label Text="{Binding OverviewHeading}" TextColor="#FFFFFF" FontSize="22" FontAttributes="Bold" />
+                    <Label Text="{Binding WindowCountText}" TextColor="#64D8FF" FontSize="14" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+                <Label Text="{Binding StatusMessage}" TextColor="#AEB5BF" FontSize="13" LineBreakMode="TailTruncation" />
+                <!-- AI Agent Generated(for Enrico): keep profile recovery available even if a native alert cannot open. -->
+                <Grid x:Name="ProfileRecoveryBanner" IsVisible="False" ColumnDefinitions="*,Auto" ColumnSpacing="12" Margin="0,8,0,0">
+                    <Label x:Name="ProfileRecoveryText" TextColor="#FFB86B" FontSize="13" LineBreakMode="WordWrap" VerticalOptions="Center" />
+                    <Button Grid.Column="1" Text="Choose profile" Clicked="OpenSettings" MinimumHeightRequest="48" />
+                </Grid>
+            </VerticalStackLayout>
+            <Button Grid.Column="2" Text="Refresh" Command="{Binding RefreshCommand}" Padding="22,8" />
+        </Grid>
+        <!-- AI Agent Generated(for Enrico): preserve native tile views through filter switches using the complete live source. -->
+        <views:WindowOverview x:Name="OverviewGrid" Grid.Row="1" ItemsSource="{Binding Windows}" VisibleItems="{Binding VisibleWindows}">
+            <views:WindowOverview.EmptyView>
+                <VerticalStackLayout Padding="24" Spacing="8" VerticalOptions="Center" HorizontalOptions="Center">
+                    <Label Text="No windows to show" TextColor="#FFFFFF" FontSize="20" HorizontalTextAlignment="Center" />
+                    <Label Text="{Binding EmptyOverviewText}" TextColor="#AEB5BF" FontSize="14" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </views:WindowOverview.EmptyView>
+            <views:WindowOverview.ItemTemplate>
+                <DataTemplate x:DataType="models:WindowTile">
+                    <!-- AI Agent Generated(for Enrico): bind each tile to its exact window and direct activation command. -->
+                    <Border BackgroundColor="#202329" Stroke="#3B414A" StrokeThickness="2" Padding="10" HeightRequest="180">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape>
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                <Setter Property="Stroke" Value="#64D8FF" />
+                            </DataTrigger>
+                        </Border.Triggers>
+                        <Grid>
+                            <Grid RowDefinitions="Auto,*,Auto" RowSpacing="6" InputTransparent="True" CascadeInputTransparent="True">
+                                <!-- AI Agent Generated(for Enrico): reserve header space for a separate touch-sized action button. -->
+                                <Grid ColumnDefinitions="24,*" ColumnSpacing="8" HeightRequest="48" Padding="0,0,48,0">
+                                    <Label Text="&#x25A3;" IsVisible="{Binding HasNoIcon}" TextColor="#AEB5BF" FontSize="22" HorizontalTextAlignment="Center" />
+                                    <Image Source="{Binding Icon}" HeightRequest="24" WidthRequest="24" />
+                                    <!-- AI Agent Generated(for Enrico): display the saved optional label above the native window title. -->
+                                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                        <Label Text="{Binding OptionalLabel}" IsVisible="{Binding HasOptionalLabel}" TextColor="#64D8FF"
+                                               FontSize="12" FontAttributes="Bold" LineBreakMode="TailTruncation" ToolTipProperties.Text="{Binding OptionalLabel}" />
+                                        <Label Text="{Binding Title}" TextColor="#FFFFFF" FontSize="15" FontAttributes="Bold" LineBreakMode="TailTruncation" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                                <Grid Grid.Row="1">
+                                    <Label Text="Preview unavailable" TextColor="#AEB5BF" FontSize="12" HorizontalTextAlignment="Center" VerticalOptions="Center" />
+                                    <!-- AI Agent Generated(for Enrico): suspend DWM composition underneath the modal editor. -->
+                                    <views:WindowPreview WindowHandle="{Binding Handle}" InputTransparent="True" IsTileVisible="{Binding IsInOverview}"
+                                        IsPreviewActive="{Binding Source={RelativeSource AncestorType={x:Type vm:AppSwitcherViewModel}}, Path=PreviewsEnabled}" />
+                                </Grid>
+                                <Label Grid.Row="2" Text="{Binding ProcessName}" TextColor="#AEB5BF" FontSize="12" LineBreakMode="TailTruncation" />
+                            </Grid>
+                            <Button BackgroundColor="Transparent" BorderWidth="0" CornerRadius="8" Padding="0"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AppSwitcherViewModel}}, Path=ActivateCommand}"
+                                    CommandParameter="{Binding .}" SemanticProperties.Description="{Binding Title}" ToolTipProperties.Text="{Binding Title}" />
+                            <!-- AI Agent Generated(for Enrico): keep contextual actions above the activation surface without switching windows. -->
+                            <Button Text="&#x22EE;" Clicked="OpenWindowActions" FontSize="26" Padding="0"
+                                    WidthRequest="48" HeightRequest="48" HorizontalOptions="End" VerticalOptions="Start" ZIndex="2"
+                                    BackgroundColor="#303640" TextColor="#FFFFFF" BorderColor="#59616E" BorderWidth="2" CornerRadius="8"
+                                    SemanticProperties.Description="Window actions" ToolTipProperties.Text="Window actions">
+                                <!-- AI Agent Generated(for Enrico): use orange to identify saved in-memory mappings in the active profile. -->
+                                <Button.Triggers>
+                                    <DataTrigger TargetType="Button" Binding="{Binding HasMenuMapping}" Value="True">
+                                        <Setter Property="BorderColor" Value="#FFA500" />
+                                        <Setter Property="BorderWidth" Value="3" />
+                                        <Setter Property="ToolTipProperties.Text" Value="Window actions - mapped to menu/sub-menu" />
+                                        <Setter Property="SemanticProperties.Description" Value="Window actions, mapping associated" />
+                                    </DataTrigger>
+                                </Button.Triggers>
+                            </Button>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </views:WindowOverview.ItemTemplate>
+        </views:WindowOverview>
+        </Grid>
+    </Grid>
+</ContentPage>
